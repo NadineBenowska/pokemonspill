@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Finn Pokémon!</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      text-align: center;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff4c4c;
+    }
+
+    #targetName {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .pokemon-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .pokemon {
+      cursor: pointer;
+      border: 3px solid transparent;
+      border-radius: 10px;
+      transition: transform 0.2s;
+    }
+
+    .pokemon:hover {
+      transform: scale(1.1);
+    }
+
+    .pokemon.correct {
+      border-color: limegreen;
+    }
+
+    #message {
+      font-size: 24px;
+      color: green;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Finn riktig Pokémon!</h1>
+  <div id="targetName"></div>
+  <div class="pokemon-container" id="pokemonContainer">
+    <!-- Pokémon bilder her -->
+  </div>
+  <div id="message"></div>
+
+  <script>
+    const pokemonList = [
+      { name: "Pikachu", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" },
+      { name: "Charmander", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" },
+      { name: "Bulbasaur", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" },
+      { name: "Squirtle", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" },
+    ];
+
+    const container = document.getElementById("pokemonContainer");
+    const targetName = document.getElementById("targetName");
+    const message = document.getElementById("message");
+
+    let target;
+
+    function startGame() {
+      message.textContent = "";
+      container.innerHTML = "";
+
+      // Velg tilfeldig Pokémon som skal finnes
+      target = pokemonList[Math.floor(Math.random() * pokemonList.length)];
+      targetName.textContent = `Hvem er ${target.name}? Klikk på riktig Pokémon!`;
+
+      // Vis alle Pokémon
+      pokemonList.forEach(pokemon => {
+        const img = document.createElement("img");
+        img.src = pokemon.img;
+        img.alt = pokemon.name;
+        img.classList.add("pokemon");
+        img.width = 100;
+
+        img.addEventListener("click", () => {
+          if (pokemon.name === target.name) {
+            img.classList.add("correct");
+            message.textContent = "🎉 Riktig! Du fant " + target.name + "!";
+            setTimeout(startGame, 2000); // Ny runde etter 2 sekunder
+          } else {
+            message.textContent = "Oops! Det var feil, prøv igjen!";
+          }
+        });
+
+        container.appendChild(img);
+      });
+    }
+
+    startGame();
+  </script>
+
+</body>
+</html>
